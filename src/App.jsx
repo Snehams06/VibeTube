@@ -5,9 +5,10 @@ import VideoPlayer from './Components/VideoPlayer';
 import Container from './Components/Container';
 import WatchPage from './Components/WatchPage';
 import './app.css';
+import { useTheme } from './Context/ThemeContext';
 
 const App = () => {
-
+  const { theme } = useTheme();
   const [videos, setVideos] = useState(VIDEO);
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [search, setSearch] = useState('');
@@ -30,7 +31,7 @@ const App = () => {
 
   
 return (
-  <div className="app">
+  <div className="app" data-theme={theme}>
 
     <VideoPlayer
   search={search}

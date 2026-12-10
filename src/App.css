@@ -6,8 +6,6 @@
 }
 
 body {
-  background: #0f0f0f;
-  color: #fff;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -770,3 +768,197 @@ body {
   padding: 0;
 }
 
+/* =================================
+   VIBETUBE DARK AND LIGHT THEMES
+================================= */
+
+/* DARK THEME */
+.app[data-theme="dark"] {
+  --page-bg: #0f0f0f;
+  --surface: #111111;
+  --surface-secondary: #202020;
+  --button-bg: #272727;
+  --button-hover: #444444;
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --border-color: #292929;
+  --description-bg: #252525;
+}
+
+/* LIGHT THEME */
+.app[data-theme="light"] {
+  --page-bg: #f8f8f8;
+  --surface: #ffffff;
+  --surface-secondary: #eeeeee;
+  --button-bg: #e8e8e8;
+  --button-hover: #d8d8d8;
+  --text-primary: #171717;
+  --text-secondary: #606060;
+  --border-color: #dddddd;
+  --description-bg: #eeeeee;
+}
+
+/* MAIN APP */
+.app {
+  background: var(--page-bg);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* NAVBAR */
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.menu-icon {
+  color: var(--text-primary);
+}
+
+/* SEARCH */
+.search-box {
+  background: var(--surface-secondary);
+  border-color: var(--border-color);
+}
+
+.search-box input {
+  color: var(--text-primary);
+}
+
+.search-button {
+  background: var(--button-bg);
+  color: var(--text-primary);
+}
+
+.search-button:hover,
+.mic-button:hover {
+  background: var(--button-hover);
+}
+
+.mic-button {
+  background: var(--button-bg);
+  color: var(--text-primary);
+}
+
+/* SIDEBAR */
+.sidebar-item:hover,
+.sidebar-item.active {
+  background: var(--button-bg);
+}
+
+/* CATEGORIES */
+.category {
+  background: var(--button-bg);
+  color: var(--text-primary);
+}
+
+.category:hover {
+  background: var(--button-hover);
+}
+
+.category.active {
+  background: var(--text-primary);
+  color: var(--page-bg);
+}
+
+/* VIDEO TEXT */
+.player-details p,
+.channel-name,
+.video-stats,
+.verified {
+  color: var(--text-secondary);
+}
+
+/* WATCH PAGE */
+.back-button {
+  background: var(--button-bg);
+  color: var(--text-primary);
+}
+
+.back-button:hover {
+  background: var(--button-hover);
+}
+
+.watch-channel p {
+  color: var(--text-secondary);
+}
+
+.watch-actions button {
+  background: var(--button-bg);
+  color: var(--text-primary);
+}
+
+.watch-actions button:hover {
+  background: var(--button-hover);
+}
+
+.description {
+  background: var(--description-bg);
+  color: var(--text-primary);
+}
+
+/* THEME TOGGLE BUTTON */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--button-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  background: var(--button-hover);
+}
+
+.theme-toggle svg {
+  font-size: 19px;
+}
+
+/* SMOOTH THEME CHANGE */
+.navbar,
+.search-box,
+.search-button,
+.mic-button,
+.sidebar-item,
+.category,
+.back-button,
+.watch-actions button,
+.description {
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+  .theme-toggle {
+    padding: 7px;
+    gap: 4px;
+    font-size: 11px;
+  }
+}
+/* THEME TEXT COLOURS */
+
+.app .video-text h3,
+.app .section-title,
+.app .player-details h2,
+.app .watch-main h2,
+.app .recommendations h3 {
+  color: var(--text-primary);
+}
+
+.app .no-results {
+  color: var(--text-secondary);
+}
+
+.app .sidebar-item {
+  color: var(--text-primary);
+}
+
+.app .watch-channel p {
+  color: var(--text-secondary);
+}

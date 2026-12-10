@@ -1,5 +1,7 @@
 
 import React from 'react';
+import { useTheme } from "../Context/ThemeContext";
+import { MdDarkMode, MdLightMode } from 'react-icons/md';
 
 import {
   IoReorderThreeOutline,
@@ -21,6 +23,7 @@ const VideoPlayer = ({ search, setSearch, videos, onSelectVideo }) => {
     onSelectVideo(video);
     setSearch('');
   };
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <nav className="navbar">
@@ -130,14 +133,25 @@ const VideoPlayer = ({ search, setSearch, videos, onSelectVideo }) => {
 
       </div>
 
-      <div className="nav-right">
-        <IoVideocamOutline />
-        <IoNotificationsOutline />
+      
+<div className="nav-right">
+  <IoVideocamOutline />
+  <IoNotificationsOutline />
 
-        <div className="profile">
-          V
-        </div>
-      </div>
+  <button
+    className="theme-toggle"
+    onClick={toggleTheme}
+    title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+  >
+    {theme === "dark" ? <MdLightMode /> : <MdDarkMode />}
+    <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
+  </button>
+
+  <div className="profile">
+    V
+  </div>
+</div>
+
 
     </nav>
   );
